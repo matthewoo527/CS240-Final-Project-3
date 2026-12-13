@@ -5,7 +5,7 @@ Arcade is a 12-instruction assembly language for [MARS-LE](https://github.com/jo
 ## Run the demos in MARS-LE
 
 1. Download and extract [MARS-LE](https://github.com/johnaedelman/MARS-LE). Use a Java installation that can run MARS-LE. The included Arcade extension is already compiled.
-2. Close MARS-LE. Copy [Arcade.jar](Arcade.jar) into the extracted MARS-LE folder under `mars/mips/instructions/customlangs/`. Keep the original JAR in this project for the automated tests.
+2. Close MARS-LE. Copy [Arcade.jar](Arcade.jar) into the extracted MARS-LE folder under `mars/mips/instructions/customlangs/`.
 3. Launch MARS-LE. In **Tools → Language Switcher**, enable only **Arcade**. Use the default memory configuration and turn off delayed branching.
 4. Choose **File → Open** and select an example below. Choose **Run → Assemble**, then **Run → Go**. Check **Run I/O** for input and output. Assemble each program separately.
 
@@ -54,7 +54,7 @@ Both demos use output from the [saved MARS-LE terminal run](RESULTS.txt). Each n
 
 ## Test results
 
-**12 of 12 tests passed** in [RESULTS.txt](RESULTS.txt). The [test script](tests.sh) compares successful runs against the complete expected output. For an error case, it requires a nonzero exit status and the expected message. The table gives the checked message fragment for each error.
+**12 of 12 tests passed** in [RESULTS.txt](RESULTS.txt). These are historical results. Error cases passed when the program failed with the expected message.
 
 | Test | Input or operation | Expected output or error | Recorded result |
 | --- | --- | --- | --- |
@@ -71,25 +71,13 @@ Both demos use output from the [saved MARS-LE terminal run](RESULTS.txt). Each n
 | literal | Run `set $t0, 256` | `expected value 0..255` | Pass |
 | extra_operand | Assemble `show $t0, $t1` | `incorrectly formatted operands` | Pass |
 
-### Repeat the tests
+### Repeat the tests in the GUI
 
-On macOS or Linux, open a terminal in the folder containing this README. Set `MARS_LE` to the extracted directory containing the `mars` folder and compiled MARS-LE classes. Adjust the sample path if needed.
-
-```sh
-export MARS_LE="$HOME/Downloads/MARS-LE-main"
-sh tests.sh
-```
-
-The script stops on the first failure. A successful run ends with `12 tests passed`. To run just the two demos with the same launcher, use the following commands.
-
-```sh
-printf '8\n' | sh run.sh examples/tickets.asm
-sh run.sh examples/games.asm
-```
+Use the same setup as the demos. For the first three rows, open the matching file in [examples](examples). For overflow, zero, negative and large, reassemble `tickets.asm` for each input. For the last five rows, open the matching file in [tests](tests), such as [insufficient.asm](tests/insufficient.asm). Assemble each file and run it if assembly succeeds. Compare Run I/O or the error in Messages with the table. The extra operand case should fail during assembly.
 
 ## How the language works
 
-[Arcade.java](Arcade.java) extends `CustomAssembly`. Each instruction definition specifies the operand format, binary encoding and Java code that runs when MARS-LE executes the instruction. [ArcadeRunner.java](ArcadeRunner.java) launches the assembler and simulator for terminal tests. The GUI only needs the extension.
+[Arcade.java](Arcade.java) extends `CustomAssembly`. Each instruction definition specifies the operand format, binary encoding and Java code that runs when MARS-LE executes the instruction.
 
 | Instruction | Effect |
 | --- | --- |
@@ -112,21 +100,19 @@ Arcade uses unsigned 16-bit values. Console input ranges from 0 to 65,535. Addit
 
 ## Rebuild after editing Java
 
-Use a JDK with `javac` and `jar`. From the project folder, set `MARS_LE` as above and run the following commands with a fresh build directory.
+The included JAR is ready for the GUI. To rebuild it with a JDK on macOS or Linux, open a terminal in the project folder. Adjust the path to the extracted MARS-LE directory containing the compiled classes.
 
 ```sh
-mkdir -p build
-javac -cp "$MARS_LE" -d build Arcade.java ArcadeRunner.java
-jar cf Arcade.jar -C build mars
-jar cf ArcadeRunner.jar -C build ArcadeRunner.class
+export MARS_LE="$HOME/Downloads/MARS-LE-main"
+build=$(mktemp -d)
+javac -cp "$MARS_LE" -d "$build" Arcade.java && jar cf Arcade.jar -C "$build" mars
 ```
 
-Rerun the tests. To use the updated extension in the GUI, close MARS-LE, replace the installed copy of `Arcade.jar` and reopen MARS-LE. Editing an ASM example only requires reassembling that program.
+Close MARS-LE, replace the installed JAR and reopen the application. For ASM changes, just reassemble the example.
 
 ## Acknowledgments
 
-The project uses [MARS-LE](https://github.com/johnaedelman/MARS-LE) and follows the course example `ExampleCustomLanguage.java` for the extension structure. Matthew Woo selected the arcade theme. ChatGPT assisted with language design, Java implementation, example programs, testing and documentation.
-
+The project uses [MARS-LE](https://github.com/johnaedelman/MARS-LE) and follows the course example `ExampleCustomLanguage.java` for the extension structure. I selected the arcade theme and I used ChatGPT 6.3 Astra assisted with language design, Java implementation.
 
 ## Source Code
 ```java
