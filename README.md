@@ -62,28 +62,30 @@ Screenshot:
 
 Both demos use output from the [saved MARS-LE terminal run](RESULTS.txt). Each number appears on its own line.
 
-## Test results
+## Testing
 
-**12 of 12 tests passed** in [RESULTS.txt](RESULTS.txt). These are historical results. Error cases passed when the program failed with the expected message.
+The [tests](tests/) folder contains 12 cases covering all 12 Arcade instructions. Tests 02 and 04–07 use the same program with different keyboard inputs to check arithmetic, memory access and input limits.
 
-| Test | Input or operation | Expected output or error | Recorded result |
+In MARS-LE, enable only **Arcade** under **Tools → Language Switcher** and turn off delayed branching. Open and assemble one file at a time, then choose **Run → Go**. Enter the listed input in **Run I/O** when prompted. A dash means no keyboard input is needed. Compare the output or error message with the table.
+
+Tests 06, 07, 08 and 11 should stop with a runtime error. Test 12 should fail during assembly. These cases pass when the expected error appears.
+
+| File | Purpose | Input | Expected output or error |
 | --- | --- | --- | --- |
-| balance | Add 10, spend 3 | `7` | Pass |
-| tickets | Enter 8, add 5, save and reload | `13` | Pass |
-| games | Start at 3, spend 1 per round | `3`, `2`, `1` on separate lines | Pass |
-| overflow | Enter 65535, add 5 | `4` | Pass |
-| zero | Enter 0, add 5 | `5` | Pass |
-| negative | Enter -1 | `invalid arcade input` | Pass |
-| large | Enter 65536 | `invalid arcade input` | Pass |
-| insufficient | Spend 3 with only 2 credits | `not enough credits` | Pass |
-| exact_price | Spend all 3 credits | `0` | Pass |
-| mask | Bitwise AND of 13 and 3 | `1` | Pass |
-| literal | Run `set $t0, 256` | `expected value 0..255` | Pass |
-| extra_operand | Assemble `show $t0, $t1` | `incorrectly formatted operands` | Pass |
+| [test01_balance.asm](tests/test01_balance.asm) | Add 10 credits and spend 3 | - | `7` |
+| [test02_tickets.asm](tests/test02_tickets.asm) | Add 5 tickets, save and reload | 8 | `13` |
+| [test03_games.asm](tests/test03_games.asm) | Loop until credits reach zero | - | `3, 2, 1 (separate lines)` |
+| [test04_overflow.asm](tests/test04_overflow.asm) | Wrap 65535 + 5 to 4 | 65535 | `4` |
+| [test05_zero.asm](tests/test05_zero.asm) | Accept the minimum input | 0 | `5` |
+| [test06_negative.asm](tests/test06_negative.asm) | Reject negative input | -1 | `invalid arcade input` |
+| [test07_large.asm](tests/test07_large.asm) | Reject input above 65535 | 65536 | `invalid arcade input` |
+| [test08_insufficient.asm](tests/test08_insufficient.asm) | Reject a charge of 3 with only 2 credits | - | `not enough credits` |
+| [test09_exact_price.asm](tests/test09_exact_price.asm) | Spend the exact balance | - | `0` |
+| [test10_mask.asm](tests/test10_mask.asm) | Compute 13 AND 3 | - | `1` |
+| [test11_literal.asm](tests/test11_literal.asm) | Reject an immediate above 255 | - | `expected value 0..255` |
+| [test12_extra_operand.asm](tests/test12_extra_operand.asm) | Reject an extra operand | - | `incorrectly formatted operands` |
 
-### Repeat the tests in the GUI
-
-Use the same setup as the demos. For the first three rows, open the matching file in [examples](examples). For overflow, zero, negative and large, reassemble `tickets.asm` for each input. For the last five rows, open the matching file in [tests](tests), such as [insufficient.asm](tests/insufficient.asm). Assemble each file and run it if assembly succeeds. Compare Run I/O or the error in Messages with the table. The extra operand case should fail during assembly.
+The [previous automated run](RESULTS.txt) passed all 12 cases. The numbered files can be checked manually in the GUI.
 
 ## How the language works
 
