@@ -85,8 +85,6 @@ Tests 06, 07, 08 and 11 should stop with a runtime error. Test 12 should fail du
 | [test11_literal.asm](tests/test11_literal.asm) | Reject an immediate above 255 | - | `expected value 0..255` |
 | [test12_extra_operand.asm](tests/test12_extra_operand.asm) | Reject an extra operand | - | `incorrectly formatted operands` |
 
-The [previous automated run](RESULTS.txt) passed all 12 cases. The numbered files can be checked manually in the GUI.
-
 ## How the language works
 
 [Arcade.java](Arcade.java) extends `CustomAssembly`. Each instruction definition specifies the operand format, binary encoding and Java code that runs when MARS-LE executes the instruction.
