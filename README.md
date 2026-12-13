@@ -55,6 +55,11 @@ Each round checks the balance, prints it and spends one credit. After the third 
 | --- | --- | --- | --- |
 | 3 credits, 1 per game | `3`<br>`2`<br>`1` | `3`<br>`2`<br>`1` | Pass |
 
+Screenshot:
+
+<img width="640" height="605" alt="Screenshot 2026-12-13 at 14 42 55" src="https://github.com/user-attachments/assets/50c6fc0b-a0d3-4a0a-8a85-219354431414" />
+
+
 Both demos use output from the [saved MARS-LE terminal run](RESULTS.txt). Each number appears on its own line.
 
 ## Test results
