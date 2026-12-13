@@ -1,0 +1,21 @@
+PASS balance
+PASS tickets
+PASS games
+PASS overflow
+PASS zero
+PASS negative
+PASS large
+PASS insufficient
+PASS exact_price
+PASS mask
+PASS literal
+PASS extra_operand
+12 tests passed
+balance
+7
+tickets
+13
+games
+3
+2
+1
