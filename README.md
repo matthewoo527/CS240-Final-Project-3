@@ -31,6 +31,10 @@ The player starts with 8 tickets and earns 5 more. The program saves the total f
 | --- | --- | --- | --- |
 | Keyboard input `8`, bonus `5` | `13` | `13` | Pass |
 
+Screenshot:
+<img width="638" height="609" alt="Screenshot 2026-12-13 at 14 40 53" src="https://github.com/user-attachments/assets/afc202ae-45fb-4458-8b1b-625f50724dba" />
+
+
 ## Demo 2 — Spend credits until the balance reaches zero
 
 Open [games.asm](examples/games.asm). The starting balance and price are in the program. No keyboard input is needed.
