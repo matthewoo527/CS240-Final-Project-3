@@ -2,6 +2,19 @@
 
 Arcade is a 12-instruction assembly language for [MARS-LE](https://github.com/johnaedelman/MARS-LE). It models an arcade where players spend credits and earn tickets. The project shows how registers, memory, arithmetic and branches work together. For example, a program can store a ticket balance in memory or repeat a game until the player runs out of credits.
 
+## Installation
+
+1. Download and extract MARS-LE.
+2. Download Arcade.jar from this repository.
+3. Copy Arcade.jar into the following directory:
+
+   mars/mips/instructions/customlangs/
+
+4. Launch MARS-LE.
+5. Navigate to Tools > Language Switcher.
+6. Enable Arcade and disable other instruction sets.
+7. Turn off delayed branching.
+
 ## Nontrivial Examples
 
 The project includes two example programs that demonstrate how
