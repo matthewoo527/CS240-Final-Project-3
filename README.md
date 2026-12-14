@@ -269,9 +269,9 @@ Close MARS-LE, replace the installed JAR and reopen the application. For ASM cha
 - Improve error messages to make debugging easier.
 - Add more complex arcade simulation programs.
 
-## Acknowledgments
+## Contribution and Acknowledgments
 
-The project uses [MARS-LE](https://github.com/johnaedelman/MARS-LE) and follows the course example `ExampleCustomLanguage.java` for the extension structure. I selected the arcade theme and I used ChatGPT 6.3 Astra assisted with language design, Java implementation.
+I selected the arcade theme, organized the project, tested the assembly programs using [MARS-LE](https://github.com/johnaedelman/MARS-LE), collected test results, and prepared the documentation and presentation. This project uses MARS-LE and follows the course example ExampleCustomLanguage.java. I used ChatGPT 6.3 Astra to assist with language design, Java implementation, assembly examples, testing and documentation.
 
 ## Source Code
 ```java
