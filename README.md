@@ -88,26 +88,37 @@ Tests 06, 07, 08 and 11 should stop with a runtime error. Test 12 should fail du
 ## Testing Results
 ### test1 screenshot
 <img width="643" height="614" alt="Screenshot 2026-12-13 at 16 14 46" src="https://github.com/user-attachments/assets/8e7df5ac-d7e8-4a1a-9a1e-d3f46ee13b4b" />
+
 ### test2 screenshot
 <img width="633" height="616" alt="Screenshot 2026-12-13 at 16 15 15" src="https://github.com/user-attachments/assets/b840f297-b128-45ed-9fe2-518704d7c46e" />
+
 ### test3 screenshot
 <img width="628" height="642" alt="Screenshot 2026-12-13 at 16 15 38" src="https://github.com/user-attachments/assets/00ab10bf-c5fc-4625-81dd-99a57c6a2f01" />
+
 ### test4 screenshot
 <img width="634" height="623" alt="Screenshot 2026-12-13 at 16 16 49" src="https://github.com/user-attachments/assets/1c357039-774d-4692-b43f-06eeda85d10d" />
+
 ### test5 screenshot
 <img width="634" height="621" alt="Screenshot 2026-12-13 at 16 17 09" src="https://github.com/user-attachments/assets/5ddec51c-3346-493d-8c49-441d634a708e" />
+
 ### test6 screenshot
 <img width="1440" height="815" alt="Screenshot 2026-12-13 at 16 18 43" src="https://github.com/user-attachments/assets/3e045a27-38d3-4fb5-b804-bcb868e8bfca" />
+
 ### test7 screenshot
 <img width="1440" height="816" alt="Screenshot 2026-12-13 at 16 19 26" src="https://github.com/user-attachments/assets/e8565860-17e7-469d-bfe9-d6080fdb39a1" />
+
 ### test8 screenshot
 <img width="1437" height="716" alt="Screenshot 2026-12-13 at 16 19 57" src="https://github.com/user-attachments/assets/ae875ea4-2b57-43dc-9dd2-a5fd9a751d0a" />
+
 ### test9 screenshot
 <img width="1439" height="694" alt="Screenshot 2026-12-13 at 16 20 20" src="https://github.com/user-attachments/assets/92fce9e1-e98c-4505-a1b0-032cc06f3b01" />
+
 ### test10 screenshot
 <img width="749" height="629" alt="Screenshot 2026-12-13 at 16 22 06" src="https://github.com/user-attachments/assets/46ae9d56-9e28-4765-87b9-1b4f356efce4" />
+
 ### test11 screenshot
 <img width="1440" height="900" alt="Screenshot 2026-12-13 at 16 22 46" src="https://github.com/user-attachments/assets/beefafc8-4bca-4033-b5b4-c36e77cc2305" />
+
 ### test12 screenshot
 <img width="1239" height="648" alt="Screenshot 2026-12-13 at 16 23 54" src="https://github.com/user-attachments/assets/7588d35f-45dc-47f4-afc8-6da6f9367865" />
 
