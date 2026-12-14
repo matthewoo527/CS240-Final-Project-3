@@ -63,6 +63,24 @@ Concepts demonstrated:
 ### Example 2: Ticket Earning Game
 
 File: [examples/ticket_earning_game.asm](examples/ticket_earning_game.asm)
+```asm
+# Enter 4 games. Expected output: 10, 20, 30, 40, 40.
+scan $t0       # Games remaining
+set $t1, 0     # Total tickets
+set $t2, 10    # Tickets per game
+
+loop: empty $t0, done
+ticket $t1, $t2
+play $t0, 1
+show $t1
+jump loop
+
+# Print the final total again after reading it from memory.
+done: save $t1, 0
+load $t3, 0
+show $t3
+quit
+```
 
 This program simulates a customer earning tickets by playing
 arcade games. The user enters the number of games they want
