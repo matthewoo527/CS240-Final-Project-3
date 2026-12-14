@@ -10,7 +10,7 @@ scenarios.
 
 ### Example 1: Arcade Game Purchase
 
-File: examples/arcade_game_purchase.asm
+File: [examples/arcade_game_purchase.asm](examples/arcade_game_purchase.asm)
 
 This program simulates a customer playing three different arcade
 games. The customer enters their starting balance and receives
@@ -45,7 +45,7 @@ Concepts demonstrated:
 
 ### Example 2: Ticket Earning Game
 
-File: examples/ticket_earning_game.asm
+File: [examples/ticket_earning_game.asm](examples/ticket_earning_game.asm)
 
 This program simulates a customer earning tickets by playing
 arcade games. The user enters the number of games they want
