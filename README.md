@@ -8,7 +8,7 @@ Arcade is a 12-instruction assembly language for [MARS-LE](https://github.com/jo
 2. Download Arcade.jar from this repository.
 3. Copy Arcade.jar into the following directory:
 
-   ```mars/mips/instructions/customlangs/```
+   `mars/mips/instructions/customlangs/`
 
 4. Launch MARS-LE.
 5. Navigate to Tools > Language Switcher.
