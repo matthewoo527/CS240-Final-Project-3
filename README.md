@@ -66,6 +66,10 @@ Expected output:
 The first number represents the original balance.
 The second number represents the remaining balance.
 
+Screenshot of the test case:
+
+<img width="753" height="616" alt="Screenshot 2026-12-13 at 17 31 23" src="https://github.com/user-attachments/assets/ec3a30a2-be84-4c00-af87-91b503ea7703" />
+
 Concepts demonstrated:
 - User input and output
 - Addition and subtraction
@@ -120,6 +124,11 @@ Expected output:
 The first four numbers represent the accumulated ticket
 balance after each game. The last number represents the
 final ticket balance retrieved from memory.
+
+Screenshot of the test case:
+
+<img width="776" height="705" alt="Screenshot 2026-12-13 at 17 31 49" src="https://github.com/user-attachments/assets/33b1bd5b-fb87-4b80-92db-71c1d8dbd2b0" />
+
 
 Concepts demonstrated:
 - User input and output
