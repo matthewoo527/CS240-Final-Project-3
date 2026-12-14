@@ -2,65 +2,93 @@
 
 Arcade is a 12-instruction assembly language for [MARS-LE](https://github.com/johnaedelman/MARS-LE). It models an arcade where players spend credits and earn tickets. The project shows how registers, memory, arithmetic and branches work together. For example, a program can store a ticket balance in memory or repeat a game until the player runs out of credits.
 
-## Run the demos in MARS-LE
+## Nontrivial Examples
 
-1. Download and extract [MARS-LE](https://github.com/johnaedelman/MARS-LE). Use a Java installation that can run MARS-LE. The included Arcade extension is already compiled.
-2. Close MARS-LE. Copy [Arcade.jar](Arcade.jar) into the extracted MARS-LE folder under `mars/mips/instructions/customlangs/`.
-3. Launch MARS-LE. In **Tools → Language Switcher**, enable only **Arcade**. Use the default memory configuration and turn off delayed branching.
-4. Choose **File → Open** and select an example below. Choose **Run → Assemble**, then **Run → Go**. Check **Run I/O** for input and output. Assemble each program separately.
+The project includes two example programs that demonstrate how
+multiple Arcade instructions work together in realistic arcade
+scenarios.
 
-For a quick installation check, run [balance.asm](examples/balance.asm). It starts at zero, adds 10 credits, charges 3 and prints `7` without keyboard input.
+### Example 1: Arcade Game Purchase
 
-## Demo 1 — Add a ticket bonus and retrieve the total
+File: examples/arcade_game_purchase.asm
 
-Open [tickets.asm](examples/tickets.asm). When the program waits for input, enter `8` and press Enter.
+This program simulates a customer playing three different arcade
+games. The customer enters their starting balance and receives
+five bonus credits. The program deducts the cost of each game,
+stores the original and remaining balances in memory, and displays
+both balances.
 
-```asm
-scan $t0
-set $t1, 5
-ticket $t0, $t1
-save $t0, 20
-load $t2, 20
-show $t2
-quit
-```
+Game costs:
+- Racing game: 3 credits
+- Basketball game: 5 credits
+- Claw machine: 2 credits
 
-The player starts with 8 tickets and earns 5 more. The program saves the total from `$t0` to slot 20, then loads it into a different register, `$t2`. Printing that register checks that the total survived the save and load.
+Input:
+20
 
-| Input | Expected output | Recorded output | Result |
-| --- | --- | --- | --- |
-| Keyboard input `8`, bonus `5` | `13` | `13` | Pass |
+Calculation:
+20 + 5 - 3 - 5 - 2 = 15
 
-Screenshot:
+Expected output:
+20
+15
 
-<img width="638" height="609" alt="Screenshot 2026-12-13 at 14 40 53" src="https://github.com/user-attachments/assets/afc202ae-45fb-4458-8b1b-625f50724dba" />
+The first number represents the original balance.
+The second number represents the remaining balance.
 
+Concepts demonstrated:
+- User input and output
+- Addition and subtraction
+- Credit validation
+- Multiple registers
+- Memory storage and retrieval
 
-## Demo 2 — Spend credits until the balance reaches zero
+### Example 2: Ticket Earning Game
 
-Open [games.asm](examples/games.asm). The starting balance and price are in the program. No keyboard input is needed.
+File: examples/ticket_earning_game.asm
 
-```asm
-set $t0, 3
-again: empty $t0, done
-show $t0
-play $t0, 1
-jump again
-done: quit
-```
+This program simulates a customer earning tickets by playing
+arcade games. The user enters the number of games they want
+to play. Each game rewards 10 tickets.
 
-Each round checks the balance, prints it and spends one credit. After the third round, `jump` returns to the check. The balance is now zero, so `empty` branches to `done` before the program can print zero or charge for a fourth game.
+The program uses a loop to accumulate tickets and decrease
+the remaining number of games. When no games remain, the
+program saves the final ticket balance to memory, retrieves
+it, and displays it again.
 
-| Input | Expected output | Recorded output | Result |
-| --- | --- | --- | --- |
-| 3 credits, 1 per game | `3`<br>`2`<br>`1` | `3`<br>`2`<br>`1` | Pass |
+Input:
+4
 
-Screenshot:
+Calculation:
+4 × 10 = 40 tickets
 
-<img width="640" height="605" alt="Screenshot 2026-12-13 at 14 42 55" src="https://github.com/user-attachments/assets/50c6fc0b-a0d3-4a0a-8a85-219354431414" />
+Expected output:
+10
+20
+30
+40
+40
 
+The first four numbers represent the accumulated ticket
+balance after each game. The last number represents the
+final ticket balance retrieved from memory.
 
-Both demos use output from the [saved MARS-LE terminal run](RESULTS.txt). Each number appears on its own line.
+Concepts demonstrated:
+- User input and output
+- Conditional branching
+- Loops
+- Register arithmetic
+- Ticket accumulation
+- Memory storage and retrieval
+
+### How to Run the Examples
+
+1. Open MARS-LE.
+2. Select Arcade under Tools > Language Switcher.
+3. Open an ASM file from the examples folder.
+4. Assemble and run the program.
+5. Enter the specified input in the Run I/O console.
+6. Compare the actual output with the expected output.
 
 ## Testing
 
