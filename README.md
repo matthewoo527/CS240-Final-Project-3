@@ -185,6 +185,33 @@ javac -cp "$MARS_LE" -d "$build" Arcade.java && jar cf Arcade.jar -C "$build" ma
 
 Close MARS-LE, replace the installed JAR and reopen the application. For ASM changes, just reassemble the example.
 
+## Lessons Learned
+
+- Learned how assembly instructions are translated into binary
+  machine code using opcodes and instruction formats.
+
+- Learned how to create custom assembly instructions by extending
+  the CustomAssembly class in MARS-LE.
+
+- Developed a better understanding of registers, memory addressing,
+  and how data is stored and retrieved.
+
+- Learned how 16-bit unsigned integers handle overflow and why
+  input validation is important.
+
+- Learned how loops and conditional branches control program
+  execution at the assembly level.
+
+- Learned the importance of testing normal, boundary, and invalid
+  inputs to verify that instructions behave correctly.
+
+## Future Improvements
+
+- Add multiplication, division, and comparison instructions.
+- Support custom text output instead of only displaying numbers.
+- Improve error messages to make debugging easier.
+- Add more complex arcade simulation programs.
+
 ## Acknowledgments
 
 The project uses [MARS-LE](https://github.com/johnaedelman/MARS-LE) and follows the course example `ExampleCustomLanguage.java` for the extension structure. I selected the arcade theme and I used ChatGPT 6.3 Astra assisted with language design, Java implementation.
